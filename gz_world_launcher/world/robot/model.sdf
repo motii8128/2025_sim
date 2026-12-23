@@ -1,0 +1,228 @@
+<?xml version="1.0" ?>
+<sdf version="1.9">
+  <model name="robot">
+    <!--
+      寸法メモ
+        シャーシ : 0.30(x) x 0.25(y) x 0.08(z) [m], 質量 5kg, 中心 z=0.10
+        駆動輪   : 半径 0.05, 幅 0.03, 左右間隔(トレッド) 0.30
+        キャスター: 半径 0.05 の球 x4 (前後 x=±0.12, 左右 y=±0.10) 摩擦ゼロ = 全方向キャスター
+        LiDAR    : 前方 x=0.10, 高さ z=0.18
+    -->
+    <pose>0 0 0 0 0 0</pose>
+    <static>false</static>
+
+    <!-- ===================== シャーシ + 4輪全方向キャスター ===================== -->
+    <link name="base_link">
+      <pose>0 0 0.10 0 0 0</pose>
+      <inertial>
+        <mass>5.0</mass>
+        <inertia>
+          <ixx>0.02871</ixx><iyy>0.04017</iyy><izz>0.06354</izz>
+          <ixy>0</ixy><ixz>0</ixz><iyz>0</iyz>
+        </inertia>
+      </inertial>
+
+      <collision name="chassis_collision">
+        <geometry><box><size>0.30 0.25 0.08</size></box></geometry>
+      </collision>
+      <visual name="chassis_visual">
+        <geometry><box><size>0.30 0.25 0.08</size></box></geometry>
+        <material>
+          <ambient>0.2 0.4 0.8 1</ambient>
+          <diffuse>0.2 0.4 0.8 1</diffuse>
+        </material>
+      </visual>
+
+      <!-- 全方向キャスター（摩擦0の球をシャーシに固定）。接地高: 球中心 z=0.05 (base_link基準 -0.05) -->
+      <collision name="caster_fl_collision">
+        <pose>0.12 0.10 -0.05 0 0 0</pose>
+        <geometry><sphere><radius>0.05</radius></sphere></geometry>
+        <surface>
+          <friction><ode><mu>0.0</mu><mu2>0.0</mu2></ode></friction>
+        </surface>
+      </collision>
+      <visual name="caster_fl_visual">
+        <pose>0.12 0.10 -0.05 0 0 0</pose>
+        <geometry><sphere><radius>0.05</radius></sphere></geometry>
+        <material><ambient>0.7 0.7 0.7 1</ambient><diffuse>0.7 0.7 0.7 1</diffuse></material>
+      </visual>
+
+      <collision name="caster_fr_collision">
+        <pose>0.12 -0.10 -0.05 0 0 0</pose>
+        <geometry><sphere><radius>0.05</radius></sphere></geometry>
+        <surface>
+          <friction><ode><mu>0.0</mu><mu2>0.0</mu2></ode></friction>
+        </surface>
+      </collision>
+      <visual name="caster_fr_visual">
+        <pose>0.12 -0.10 -0.05 0 0 0</pose>
+        <geometry><sphere><radius>0.05</radius></sphere></geometry>
+        <material><ambient>0.7 0.7 0.7 1</ambient><diffuse>0.7 0.7 0.7 1</diffuse></material>
+      </visual>
+
+      <collision name="caster_rl_collision">
+        <pose>-0.12 0.10 -0.05 0 0 0</pose>
+        <geometry><sphere><radius>0.05</radius></sphere></geometry>
+        <surface>
+          <friction><ode><mu>0.0</mu><mu2>0.0</mu2></ode></friction>
+        </surface>
+      </collision>
+      <visual name="caster_rl_visual">
+        <pose>-0.12 0.10 -0.05 0 0 0</pose>
+        <geometry><sphere><radius>0.05</radius></sphere></geometry>
+        <material><ambient>0.7 0.7 0.7 1</ambient><diffuse>0.7 0.7 0.7 1</diffuse></material>
+      </visual>
+
+      <collision name="caster_rr_collision">
+        <pose>-0.12 -0.10 -0.05 0 0 0</pose>
+        <geometry><sphere><radius>0.05</radius></sphere></geometry>
+        <surface>
+          <friction><ode><mu>0.0</mu><mu2>0.0</mu2></ode></friction>
+        </surface>
+      </collision>
+      <visual name="caster_rr_visual">
+        <pose>-0.12 -0.10 -0.05 0 0 0</pose>
+        <geometry><sphere><radius>0.05</radius></sphere></geometry>
+        <material><ambient>0.7 0.7 0.7 1</ambient><diffuse>0.7 0.7 0.7 1</diffuse></material>
+      </visual>
+    </link>
+
+    <!-- ===================== 左駆動輪 ===================== -->
+    <link name="left_wheel">
+      <pose relative_to="base_link">0 0.15 -0.05 -1.5707963 0 0</pose>
+      <inertial>
+        <mass>0.5</mass>
+        <inertia>
+          <ixx>0.00035</ixx><iyy>0.00035</iyy><izz>0.000625</izz>
+          <ixy>0</ixy><ixz>0</ixz><iyz>0</iyz>
+        </inertia>
+      </inertial>
+      <collision name="collision">
+        <geometry><cylinder><radius>0.05</radius><length>0.03</length></cylinder></geometry>
+        <surface>
+          <friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction>
+        </surface>
+      </collision>
+      <visual name="visual">
+        <geometry><cylinder><radius>0.05</radius><length>0.03</length></cylinder></geometry>
+        <material><ambient>0.1 0.1 0.1 1</ambient><diffuse>0.1 0.1 0.1 1</diffuse></material>
+      </visual>
+    </link>
+
+    <!-- ===================== 右駆動輪 ===================== -->
+    <link name="right_wheel">
+      <pose relative_to="base_link">0 -0.15 -0.05 -1.5707963 0 0</pose>
+      <inertial>
+        <mass>0.5</mass>
+        <inertia>
+          <ixx>0.00035</ixx><iyy>0.00035</iyy><izz>0.000625</izz>
+          <ixy>0</ixy><ixz>0</ixz><iyz>0</iyz>
+        </inertia>
+      </inertial>
+      <collision name="collision">
+        <geometry><cylinder><radius>0.05</radius><length>0.03</length></cylinder></geometry>
+        <surface>
+          <friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction>
+        </surface>
+      </collision>
+      <visual name="visual">
+        <geometry><cylinder><radius>0.05</radius><length>0.03</length></cylinder></geometry>
+        <material><ambient>0.1 0.1 0.1 1</ambient><diffuse>0.1 0.1 0.1 1</diffuse></material>
+      </visual>
+    </link>
+
+    <joint name="left_wheel_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>left_wheel</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1.79769e+308</lower>
+          <upper>1.79769e+308</upper>
+        </limit>
+        <dynamics><damping>0.01</damping></dynamics>
+      </axis>
+    </joint>
+
+    <joint name="right_wheel_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>right_wheel</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1.79769e+308</lower>
+          <upper>1.79769e+308</upper>
+        </limit>
+        <dynamics><damping>0.01</damping></dynamics>
+      </axis>
+    </joint>
+
+    <!-- ===================== 2D LiDAR ===================== -->
+    <link name="lidar_link">
+      <pose relative_to="base_link">0.0 0 0.04 0 0 -1.57</pose>
+      <inertial>
+        <mass>0.1</mass>
+        <inertia>
+          <ixx>0.0001</ixx><iyy>0.0001</iyy><izz>0.0001</izz>
+          <ixy>0</ixy><ixz>0</ixz><iyz>0</iyz>
+        </inertia>
+      </inertial>
+      <visual name="visual">
+        <geometry><cylinder><radius>0.035</radius><length>0.04</length></cylinder></geometry>
+        <material><ambient>0.9 0.2 0.2 1</ambient><diffuse>0.9 0.2 0.2 1</diffuse></material>
+      </visual>
+      <sensor name="lidar" type="gpu_lidar">
+          <pose>0.0 0 0.0 0 0 0</pose>
+          <topic>lidar</topic>
+          <update_rate>30</update_rate>
+          <lidar>
+              <scan>
+                  <horizontal>
+                      <samples>2700</samples>
+                      <resolution>1</resolution>
+                      <min_angle>-2.3562</min_angle>
+                      <max_angle>2.3562</max_angle>
+                  </horizontal>
+              </scan>
+              <range>
+                  <min>0.05</min>
+                  <max>25.0</max>
+                  <resolution>0.01</resolution>
+              </range>
+              <noise>
+                  <type>gaussian</type>
+                  <mean>0.0</mean>
+                  <stddev>0.01</stddev>
+              </noise>
+          </lidar>
+          <visualize>true</visualize>
+          <always_on>1</always_on>
+        </sensor>
+    </link>
+
+    <joint name="lidar_joint" type="fixed">
+      <parent>base_link</parent>
+      <child>lidar_link</child>
+    </joint>
+
+    <!-- ===================== プラグイン (gz sim) ===================== -->
+    <plugin filename="gz-sim-diff-drive-system" name="gz::sim::systems::DiffDrive">
+      <left_joint>left_wheel_joint</left_joint>
+      <right_joint>right_wheel_joint</right_joint>
+      <wheel_separation>0.30</wheel_separation>
+      <wheel_radius>0.05</wheel_radius>
+      <max_linear_acceleration>2.0</max_linear_acceleration>
+      <max_angular_acceleration>4.0</max_angular_acceleration>
+      <odom_publish_frequency>50</odom_publish_frequency>
+      <topic>cmd_vel</topic>
+      <odom_topic>odom</odom_topic>
+      <tf_topic>tf</tf_topic>
+      <frame_id>odom</frame_id>
+      <child_frame_id>base_link</child_frame_id>
+    </plugin>
+
+    <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher">
+      <topic>joint_states</topic>
+    </plugin>
+  </model>
+</sdf>
