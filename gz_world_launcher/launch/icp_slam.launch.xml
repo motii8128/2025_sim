@@ -1,0 +1,59 @@
+<launch>
+  <node pkg="icp_only_odometry" exec="icp_slam" output="screen">
+    <!-- ROS2設定 -->
+    <param name="map_frame" value="map"/>
+    <param name="odom_frame" value="odom"/>
+    <param name="base_frame" value="base_link"/>
+    <param name="cloud_topic" value="/lidar"/>
+    <!-- 入力点群の間引き -->
+    <param name="input_voxel" value="0.001"/>
+    <!-- scan-to-scan ICPのパラメータ -->
+    <param name="p2l.max_iteration" value="1000"/>
+    <param name="p2l.tolerance" value="0.001"/>
+    <param name="p2l.search_radius" value="0.1"/>
+    <param name="p2l.neighbor_threshold" value="0.25"/>
+
+    <!-- scan-to-map ICPのパラメータ -->
+    <param name="p2p.max_iteration" value="500"/>
+    <param name="p2p.tolerance" value="0.001"/>
+    <param name="p2p.neighbor_threshold" value="0.2"/>
+
+    <!-- SLAMのパラメータ -->
+    <param name="min_inlier_ratio" value="0.5"/>
+    <param name="max_correction_xy" value="1.0"/>
+    <param name="max_correction_yaw" value="0.5"/>
+    <param name="degraded_edge_scale" value="0.1"/>
+    <param name="keyframe.distance" value="0.05"/>
+    <param name="keyframe.yaw" value="0.35"/>
+    <param name="local_map.keyframes" value="15"/>
+    <param name="voxel_size" value="0.05"/>
+    <param name="min_range" value="0.02"/>
+    <param name="max_range" value="25.0"/>
+
+    <!-- ループクロージャのパラメータ -->
+    <param name="loop.enabled" value="true"/>
+    <param name="loop.search_radius" value="3.0"/>
+    <param name="loop.min_path_gap" value="15.0"/>
+    <param name="loop.max_candidates" value="3"/>
+    <param name="loop.submap_half" value="2"/>
+    <param name="loop.min_inlier_ratio" value="0.7"/>
+    <param name="loop.max_rmse" value="0.04"/>
+    <param name="loop.max_shift_xy" value="3.0"/>
+    <param name="loop.max_shift_yaw" value="0.8"/>
+
+    <!-- マップのパラメータ -->
+    <param name="resolution" value="0.01"/>
+    <param name="l_occ" value="0.85"/>
+    <param name="l_free" value="-0.4"/>
+    <param name="l_min" value="-2.0"/>
+    <param name="l_max" value="3.5"/>
+    <param name="occupied_threshold" value="0.65"/>
+    <param name="free_threshold" value="0.35"/>
+
+
+    <!-- トピックのremap -->
+    <remap from="/slam/keyframes" to="/slam/keyframes"/>
+    <remap from="/map" to="/map"/>
+  </node>
+
+</launch>
